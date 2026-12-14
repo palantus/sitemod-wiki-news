@@ -1,0 +1,87 @@
+paths:
+  /news/tags:
+    get:
+      tags: [Wiki News]
+      responses:
+        '200': {description: Additional configured news tags, content: {application/json: {schema: {type: array, items: {type: string}}}}}
+  /news/{id}/publish:
+    post:
+      tags: [Wiki News]
+      description: Requires news.create permission and write access to an existing wiki article tagged user-news. Sends mail and notifications.
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Published, content: {application/json: {schema: {$ref: '#/components/schemas/WikiNewsSuccess'}}}}
+  /news/{id}/unpublish:
+    post:
+      tags: [Wiki News]
+      description: Requires news.create permission and write access to an existing wiki article tagged user-news.
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Unpublished and associated notifications dismissed, content: {application/json: {schema: {$ref: '#/components/schemas/WikiNewsSuccess'}}}}
+  /news/articles:
+    post:
+      tags: [Wiki News]
+      description: Requires wiki.edit permission. Creates a wiki page tagged user-news and user-draft.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: {type: string}
+                title: {type: string, description: Defaults to the page ID when omitted or empty.}
+      responses:
+        '200': {description: Created article page, content: {application/json: {schema: {type: object, additionalProperties: true}}}}
+  /news/setup:
+    get:
+      tags: [Wiki News]
+      description: Requires news.setup permission.
+      responses:
+        '200': {description: News setup configuration, content: {application/json: {schema: {$ref: '#/components/schemas/WikiNewsSetup'}}}}
+    patch:
+      tags: [Wiki News]
+      description: Requires news.setup permission.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                additionalTags:
+                  oneOf:
+                    - {type: string, description: Comma-separated tag names}
+                    - {type: array, items: {type: string}}
+                roleFilter: {type: string, nullable: true}
+      responses:
+        '200': {description: Boolean success, content: {application/json: {schema: {type: boolean}}}}
+  /wiki-news/me/setup:
+    patch:
+      tags: [Wiki News]
+      description: Requires a non-guest authenticated user. Updates that user's emailOnNews preference.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                emailOnNews: {type: boolean}
+      responses:
+        '200': {description: Preference update result, content: {application/json: {schema: {$ref: '#/components/schemas/WikiNewsSuccess'}}}}
+components:
+  schemas:
+    WikiNewsSuccess:
+      type: object
+      properties:
+        success: {type: boolean}
+    WikiNewsSetup:
+      type: object
+      properties:
+        defaultACLId: {type: string}
+        additionalTags: {type: array, items: {type: string}}
+        roleFilter: {type: string, nullable: true}
