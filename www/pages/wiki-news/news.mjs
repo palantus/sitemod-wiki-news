@@ -7,7 +7,7 @@ import {on, off} from "../../system/events.mjs"
 import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
 import {userPermissions} from "../../system/user.mjs"
-import {goto, stylesheets} from "../../system/core.mjs"
+import {goto, stylesheets, setPageTitle} from "../../system/core.mjs"
 import {alertDialog, showDialog} from "../../components/dialog.mjs"
 
 const template = document.createElement('template');
@@ -40,8 +40,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1>News</h1>
-
     <p>The following is a list of news articles. If you want an e-mail every time a new article is published, you can enable it in your <field-ref ref="/profile">profile</field-ref>.
     <table id="newstab">
       <thead>
@@ -68,6 +66,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("News")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global, stylesheets.searchresults];
     this.shadowRoot.appendChild(template.content.cloneNode(true));

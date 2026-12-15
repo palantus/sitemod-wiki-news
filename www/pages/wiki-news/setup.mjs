@@ -4,7 +4,7 @@ import api from "../../system/api.mjs"
 import "../../components/field-edit.mjs"
 import "../../components/field-list.mjs"
 import {on, off} from "../../system/events.mjs"
-import { goto, stylesheets } from "../../system/core.mjs"
+import { goto, stylesheets, setPageTitle } from "../../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -30,7 +30,6 @@ template.innerHTML = `
 
   <div id="container">
 
-    <h1>News setup</h1>
     <field-list labels-pct="30">
       <field-edit type="text" label="Role filter" id="roleFilter" title="Roles for which users in them will receive news notifications" placeholder="role1, role2 etc."></field-edit>
       <field-edit type="text" label="Additional tags" id="additionalTags" title="Tags that will be added to news articles" placeholder="tag1, tag2 etc."></field-edit>
@@ -45,6 +44,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("News setup")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global];
     this.shadowRoot.appendChild(template.content.cloneNode(true));
