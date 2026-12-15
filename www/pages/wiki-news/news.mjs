@@ -9,6 +9,7 @@ import "../../components/action-bar-item.mjs"
 import {userPermissions} from "../../system/user.mjs"
 import {goto, stylesheets, setPageTitle} from "../../system/core.mjs"
 import {alertDialog, showDialog} from "../../components/dialog.mjs"
+import "../../components/data-table.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -20,16 +21,14 @@ template.innerHTML = `
     table{
       width: 100%;
     }
-    table thead tr{
-      border-bottom: 1px solid gray;
-    }
+
 
     #newstab thead th:nth-child(1){width: 85px}
     #newstab.editor thead th:nth-child(2){width: 350px}
     #newstab.editor thead th:nth-child(3){width: 75px}
     #news tr.live td:nth-child(3){color:green;}
     #news tr.draft td:nth-child(3){color:red;}
-    #newstab td, #newstab th{padding-top: 5px;}
+    #newstab td{padding-top: 5px;}
     #newstab td{padding-bottom: 5px;}
 
     .hidden{display: none;}
@@ -41,7 +40,7 @@ template.innerHTML = `
 
   <div id="container">
     <p>The following is a list of news articles. If you want an e-mail every time a new article is published, you can enable it in your <field-ref ref="/profile">profile</field-ref>.
-    <table id="newstab">
+    <data-table><table id="newstab">
       <thead>
         <tr>
           <th>Date</th>
@@ -52,7 +51,7 @@ template.innerHTML = `
       </thead>
       <tbody id="news">
       </tbody>
-    </table>
+    </table></data-table>
   </div>
 
   <dialog-component title="New article" id="new-dialog">
